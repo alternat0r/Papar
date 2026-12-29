@@ -1,0 +1,17 @@
+/* Everything that affects how slide content looks. Also inlined into PNG export. */
+.slide { position: relative; overflow: hidden; transform-origin: 0 0; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #000; line-height: 1.2; text-align: left; }
+.slide * { box-sizing: border-box; }
+.obj { position: absolute; }
+.obj .body { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 4.800px 9.600px; }
+.tx { width: 100%; outline: none; white-space: pre-wrap; overflow-wrap: break-word; flex: none; }
+.tx .p { position: relative; min-height: 1.2em; }
+.tx .p[data-bullet] { padding-left: 1.4em; }
+.tx .p[data-bullet]::before { position: absolute; left: 0.2em; content: "•"; }
+.tx .p[data-bullet="number"]::before { content: attr(data-num); left: 0; }
+.tx:not([contenteditable="true"]) .p.none[data-bullet]::before { visibility: hidden; }
+.tx .p[data-level="1"] { margin-left: 1.4em; }
+.tx .p[data-level="2"] { margin-left: 2.8em; }
+.tx .p[data-level="3"] { margin-left: 4.2em; }
+.tx .p[data-level="4"] { margin-left: 5.6em; }
+.ptable { border-collapse: collapse; table-layout: fixed; }
+.ptable td { padding: 4.800px 9.600px; vertical-align: top; overflow: hidden; }

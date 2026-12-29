@@ -1,0 +1,33 @@
+import { app } from './core/app.js';
+import { newDoc } from './core/model.js';
+import { button, homeAction, headerButton, showHome } from './core/ui.js';
+import { initEditor } from './core/editor.js';
+import { APP_VERSION } from './version.js';
+
+initEditor();
+
+const create = () => {
+  let n = 1;
+  while (app.docs.some((d) => d.name === `Untitled ${n}`)) n++;
+  app.openDoc(newDoc(`Untitled ${n}`));
+};
+app.newDoc = create;
+
+homeAction(button('New presentation', create, { icon: 'plus', class: 'primary' }), 1);
+headerButton('editor', button('New', create, { icon: 'plus', title: 'New presentation' }), 1);
+
+const nameBox = document.querySelector('#docName');
+app.on('doc', (doc) => doc && (nameBox.value = doc.name));
+nameBox.addEventListener('change', () => {
+  app.doc.name = nameBox.value.trim() || 'Untitled';
+  nameBox.value = app.doc.name;
+  app.changed();
+});
+document.querySelector('#goHome').addEventListener('click', () => showHome(true));
+document.querySelector('#version').textContent = 'v' + APP_VERSION;
+app.emit('ready');
+
+window.addEventListener('beforeunload', (e) => {
+  app.flush();
+  if (app.docs.some((d) => app.session(d).unsaved)) e.preventDefault();
+});
