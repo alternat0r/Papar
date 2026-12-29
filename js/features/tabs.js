@@ -58,6 +58,7 @@ function draw() {
     tab.setAttribute('aria-selected', String(active));
     tab.setAttribute('aria-haspopup', 'menu');
     tab.dataset.id = doc.id;
+    tab.onclick = () => app.activate(doc.id);
     tab.onkeydown = (e) => e.key === 'Enter' && app.activate(doc.id);
     onMenuRequest(tab, (x, y) => tabMenu(doc, x, y));
     tab.onauxclick = (e) => e.button === 1 && close(doc);
