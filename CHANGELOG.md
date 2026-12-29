@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0
+
+- Add slide show, transitions and speaker notes
+
 ## 0.15.0
 
 - Add version history
