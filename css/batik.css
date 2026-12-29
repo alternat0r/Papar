@@ -3,3 +3,6 @@
 :root[data-theme="dark"] .hero { background-image: url("../assets/batik-dark.svg"); }
 /* Pucuk rebung (bamboo shoot) border below the cloth. */
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background-color: var(--bg); background-image: conic-gradient(from 150deg at 50% 0, var(--accent) 60deg, transparent 0); background-position: 0 100%; background-size: 18px 16px; background-repeat: repeat-x; transform: scaleY(-1); }
+/* A faded band of the same cloth behind the top bar while a presentation is open. */
+#editor .appbar { position: relative; isolation: isolate; }
+#editor .appbar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("../assets/batik-bar.svg") left center / 72px; opacity: 0.160; }
