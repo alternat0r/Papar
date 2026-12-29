@@ -19,6 +19,7 @@ import './features/versions.js';
 import './features/show.js';
 import './features/find.js';
 import './features/export.js';
+import './features/share.js';
 
 initEditor();
 

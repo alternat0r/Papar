@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0
+
+- Add "Like it? Share it." button
+
 ## 0.18.0
 
 - Add PDF and PNG export
