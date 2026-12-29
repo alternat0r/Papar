@@ -6,6 +6,49 @@ const $ = (s) => document.querySelector(s);
 
 export const icon = (name) => {
   const paths = {
+    duplicate: '<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',
+    trash: '<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
+    front: '<path d="M9 9h11v11H9z" fill="currentColor"/><path d="M4 15V4h11v2"/>',
+    back: '<path d="M4 4h11v11H4z" fill="currentColor"/><path d="M18 9h2v11H9v-2"/>',
+    textbox: '<path d="M3 5h18v14H3zM8 9h8M12 9v6"/>',
+    image: '<path d="M3 5h18v14H3zM3 17l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/>',
+    table: '<path d="M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14M15 5v14"/>',
+    line: '<path d="M5 19L19 5"/>',
+    arrow: '<path d="M5 19L19 5M10 5h9v9"/>',
+    applyall: '<path d="M7 7h13v13H7zM4 16V4h12M10 13.5l2.5 2.5 4.5-5"/>',
+    crop: '<path d="M6 2v16h16M2 6h16v16"/>',
+    expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+    header: '<path d="M3 5h18v14H3z"/><path d="M3 5h18v5H3z" fill="currentColor"/>',
+    banded: '<path d="M3 5h18v14H3z"/><path d="M3 9h18v3H3zM3 15h18v2H3z" fill="currentColor"/>',
+    rowabove: '<path d="M4 13h16v7H4zM12 3v7M8.5 6.5h7"/>',
+    rowbelow: '<path d="M4 4h16v7H4zM12 14v7M8.5 17.5h7"/>',
+    colleft: '<path d="M13 4h7v16h-7zM6.5 8.5v7M3 12h7"/>',
+    colright: '<path d="M4 4h7v16H4zM17.5 8.5v7M14 12h7"/>',
+    delrow: '<path d="M3 8h18v8H3zM9.5 9.5l5 5M14.5 9.5l-5 5"/>',
+    delcol: '<path d="M8 3h8v18H8zM9.5 9.5l5 5M14.5 9.5l-5 5"/>',
+    playfirst: '<path d="M5 5v14M9 5l11 7-11 7z"/>',
+    notes: '<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>',
+    tag: '<path d="M5 3h14v18l-7-4-7 4zM12 7v6M9 10h6"/>',
+    pdf: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+    zip: '<path d="M4 4h16v16H4zM12 4v2M12 8v2M12 12v2M10 16h4v3h-4z"/>',
+    copy: '<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',
+    alignleft: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',
+    aligncenter: '<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',
+    alignright: '<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',
+    justify: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
+    bullets: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/>',
+    numbers: '<path d="M10 6h10M10 12h10M10 18h10M4 4.5l1.5-.5v5M3.5 15h3l-3 4h3"/>',
+    outdent: '<path d="M4 5h16M11 10h9M11 14h9M4 19h16M8 9l-3 3 3 3"/>',
+    indent: '<path d="M4 5h16M11 10h9M11 14h9M4 19h16M5 9l3 3-3 3"/>',
+    left: '<path d="M15 5l-7 7 7 7"/>',
+    right: '<path d="M9 5l7 7-7 7"/>',
+    minus: '<path d="M5 12h14"/>',
+    fit: '<path d="M3 5v14M21 5v14M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    check: '<path d="M5 13l4 4 10-10"/>',
+    reset: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',
+    closeothers: '<path d="M4 4h16v16H4zM9 9l6 6M15 9l-6 6"/>',
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>',
     home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
@@ -27,7 +70,79 @@ export const icon = (name) => {
   return span;
 };
 
+// Icons chosen by button text; `true` means the icon replaces the text.
+export const LABEL_ICONS = {
+  'Open': ['open'],
+  'Save .pptx': ['save'],
+  'Duplicate': ['duplicate'],
+  'Duplicate slide': ['duplicate'],
+  'Delete': ['trash'],
+  'Delete slide': ['trash'],
+  'To front': ['front'],
+  'To back': ['back'],
+  'Text box': ['textbox'],
+  'Picture': ['image'],
+  'Table': ['table'],
+  'Line': ['line'],
+  'Arrow': ['arrow'],
+  'Apply to all': ['applyall'],
+  'Crop': ['crop'],
+  'Reset crop': ['reset'],
+  'Fill slide': ['expand'],
+  'Header row': ['header'],
+  'Banded rows': ['banded'],
+  'Row above': ['rowabove'],
+  'Row below': ['rowbelow'],
+  'Column left': ['colleft'],
+  'Column right': ['colright'],
+  'Delete row': ['delrow'],
+  'Delete column': ['delcol'],
+  'From beginning': ['playfirst'],
+  'From this slide': ['play'],
+  'Notes': ['notes'],
+  'End': ['close'],
+  'Save version': ['tag'],
+  'Version history': ['history'],
+  'PDF': ['pdf'],
+  'PNG (this slide)': ['image'],
+  'PNG (all, .zip)': ['zip'],
+  'Find next': ['search'],
+  'Replace all': ['check'],
+  'Copy link': ['copy'],
+  'Fit width': ['fit'],
+  'Cancel': ['close'],
+  'Insert': ['plus'],
+  'Apply crop': ['check'],
+  'Restore': ['reset'],
+  'Move up': ['up'],
+  'Move down': ['down'],
+  '⯇≡': ['alignleft', true],
+  '≡': ['aligncenter', true],
+  '≡⯈': ['alignright', true],
+  '☰': ['justify', true],
+  '• List': ['bullets', true],
+  '1. List': ['numbers', true],
+  '⇤': ['outdent', true],
+  '⇥': ['indent', true],
+  '✕': ['close', true],
+  '◀': ['left', true],
+  '▶': ['right', true],
+  '+': ['plus', true],
+  '−': ['minus', true],
+  '⧉': ['duplicate', true],
+  'Close': ['close'],
+  'Close others': ['closeothers'],
+  'Close tabs to the left': ['left'],
+  'Close tabs to the right': ['right'],
+  'Close saved tabs': ['check'],
+  'Close all': ['trash'],
+};
+
 export function button(label, onclick, opts = {}) {
+  // Ribbon tab names (Insert, Table, Picture) are not actions, so they get no icon.
+  const [auto, iconOnly] = (opts.class !== 'ribbon-tab' && LABEL_ICONS[label]) || [];
+  const name = opts.icon || auto;
+  const text = iconOnly ? '' : label;
   const b = el('button', {
     type: 'button',
     className: opts.class || '',
@@ -35,9 +150,9 @@ export function button(label, onclick, opts = {}) {
     onclick,
     // Keep the text selection alive while pressing toolbar buttons.
     onmousedown: (e) => e.preventDefault(),
-  }, opts.icon ? icon(opts.icon) : null, label ? el('span', label) : null);
+  }, name ? icon(name) : null, text ? el('span', text) : null);
   if (opts.id) b.id = opts.id;
-  if (!label) b.setAttribute('aria-label', opts.title);
+  if (!text) b.setAttribute('aria-label', opts.title || label);
   return b;
 }
 

@@ -1,6 +1,7 @@
 // A small right-click menu, shared by document tabs and slide thumbnails.
 import { el } from './util.js';
 import { app } from './app.js';
+import { icon, LABEL_ICONS } from './ui.js';
 
 let open = null; // {node, returnFocus}
 
@@ -14,7 +15,7 @@ export function closeMenu(refocus) {
 
 function entry({ label, hint, run, disabled, content, title }) {
   const item = el('button', { type: 'button', role: 'menuitem', disabled, title },
-    content || [el('span', label), hint ? el('small', hint) : null]);
+    content || [el('span.menu-label', LABEL_ICONS[label] ? icon(LABEL_ICONS[label][0]) : null, label), hint ? el('small', hint) : null]);
   if (content) item.setAttribute('aria-label', label);
   item.onclick = () => {
     closeMenu();

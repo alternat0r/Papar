@@ -114,3 +114,6 @@ dialog > footer button { border-color: var(--edge); }
 .menu hr { width: 100%; border: 0; border-top: 1px solid var(--edge); margin: 4px 0; }
 .menu-heading { padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.menu-label { display: inline-flex; align-items: center; gap: 8px; }
+.controls button { padding: 6px 8px; }
+button.mini .icon svg { width: 13px; height: 13px; }
