@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0
+
+- Add Install button and offline support
+
 ## 0.19.0
 
 - Add "Like it? Share it." button
