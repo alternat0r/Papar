@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.0
+
+- Add PDF and PNG export
+
 ## 0.17.0
 
 - Add find and replace

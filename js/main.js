@@ -18,6 +18,7 @@ import './features/recent.js';
 import './features/versions.js';
 import './features/show.js';
 import './features/find.js';
+import './features/export.js';
 
 initEditor();
 
