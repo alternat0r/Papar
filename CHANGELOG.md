@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Add right-click menu on document tabs with close options
+
 ## 1.0.0
 
 - Add About user guide with screenshots and README
