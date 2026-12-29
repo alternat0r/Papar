@@ -1,0 +1,5 @@
+.fmt-b span { font-weight: 800; }
+.fmt-i span { font-style: italic; font-family: Georgia, serif; }
+.fmt-u span { text-decoration: underline; }
+.fmt-s span { text-decoration: line-through; }
+.fmt-b, .fmt-i, .fmt-u, .fmt-s { min-width: 30px; }

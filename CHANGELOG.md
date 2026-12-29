@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Add rich text formatting
+
 ## 0.4.0
 
 - Add slide thumbnail pane
