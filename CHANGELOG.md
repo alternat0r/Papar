@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0
+
+- Add tabs for multiple open presentations
+
 ## 0.9.0
 
 - Add pictures with cropping
