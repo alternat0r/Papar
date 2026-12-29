@@ -14,6 +14,7 @@ import './features/tabs.js';
 import './features/files.js';
 import './features/sizecheck.js';
 import './features/dnd.js';
+import './features/recent.js';
 
 initEditor();
 

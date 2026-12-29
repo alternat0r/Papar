@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0
+
+- Keep the 20 most recent documents
+
 ## 0.13.0
 
 - Add drag and drop to open files
