@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Add slide thumbnail pane
+
 ## 0.3.0
 
 - Add Malaysian batik home page background
