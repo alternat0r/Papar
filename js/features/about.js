@@ -10,7 +10,7 @@ function open() {
   const body = el('div.about-body', SECTIONS.map(([title, html, shot]) => el('section', { id: slug(title) },
     el('h3', title),
     el('div', { html }),
-    shot ? el('img', { src: `docs/screenshots/${shot}.png`, alt: `Screenshot: ${title}`, loading: 'lazy' }) : null)));
+    [shot].flat().filter(Boolean).map((name) => el('img', { src: `docs/screenshots/${name}.png`, alt: `Screenshot: ${title}`, loading: 'lazy' })))));
   const toc = el('nav.about-toc', SECTIONS.map(([title]) => button(title, () => body.querySelector('#' + slug(title)).scrollIntoView({ block: 'start' }))));
   dialog(`About Papar, version ${APP_VERSION}`, el('div.about', toc, body), [], { class: 'about-dialog' });
 }

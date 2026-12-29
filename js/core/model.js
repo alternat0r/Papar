@@ -21,7 +21,10 @@ export function textBox(x, y, w, h, opts = {}) {
 export const LAYOUTS = {
   title: 'Title slide',
   content: 'Title and content',
+  section: 'Section header',
   two: 'Two columns',
+  comparison: 'Comparison',
+  caption: 'Content with caption',
   heading: 'Title only',
   blank: 'Blank',
 };
@@ -29,15 +32,28 @@ export const LAYOUTS = {
 export function makeSlide(layout = 'blank', width = A4.width, height = A4.height) {
   const m = width * 0.07;
   const inner = width - m * 2;
+  const half = inner / 2 - 12;
+  const right = m + inner / 2 + 12;
   const heading = () => textBox(m, height * 0.06, inner, height * 0.14, { size: 32, bold: true, valign: 'middle', placeholder: 'Click to add title' });
-  const body = (x, w) => textBox(x, height * 0.24, w, height * 0.66, { size: 20, placeholder: 'Click to add text', bullet: 'bullet' });
+  const body = (x, w, y = 0.24, h = 0.66) => textBox(x, height * y, w, height * h, { size: 20, placeholder: 'Click to add text', bullet: 'bullet' });
+  const label = (x) => textBox(x, height * 0.23, half, height * 0.09, { size: 22, bold: true, valign: 'bottom', placeholder: 'Click to add heading' });
   const objects = {
     title: () => [
       textBox(m, height * 0.27, inner, height * 0.24, { size: 44, bold: true, align: 'center', valign: 'bottom', placeholder: 'Click to add title' }),
       textBox(m, height * 0.54, inner, height * 0.14, { size: 22, align: 'center', placeholder: 'Click to add subtitle' }),
     ],
     content: () => [heading(), body(m, inner)],
-    two: () => [heading(), body(m, inner / 2 - 12), body(m + inner / 2 + 12, inner / 2 - 12)],
+    section: () => [
+      textBox(m, height * 0.36, inner, height * 0.26, { size: 40, bold: true, valign: 'bottom', placeholder: 'Click to add section title' }),
+      textBox(m, height * 0.65, inner, height * 0.14, { size: 20, placeholder: 'Click to add description' }),
+    ],
+    two: () => [heading(), body(m, half), body(right, half)],
+    comparison: () => [heading(), label(m), label(right), body(m, half, 0.34, 0.56), body(right, half, 0.34, 0.56)],
+    caption: () => [
+      textBox(m, height * 0.1, inner * 0.34, height * 0.24, { size: 28, bold: true, valign: 'bottom', placeholder: 'Click to add title' }),
+      textBox(m, height * 0.38, inner * 0.34, height * 0.5, { size: 16, placeholder: 'Click to add caption' }),
+      body(m + inner * 0.4, inner * 0.6, 0.1, 0.8),
+    ],
     heading: () => [heading()],
     blank: () => [],
   }[layout]();

@@ -105,3 +105,12 @@ dialog > footer button { border-color: var(--edge); }
   .hero { padding: 24px 10px 40px; }
   .hero-card { padding: 16px; }
 }
+
+/* right-click menu */
+.menu { position: fixed; z-index: 70; display: flex; flex-direction: column; min-width: 220px; max-height: calc(100dvh - 8px); overflow: auto; padding: 4px; background: var(--paper); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 0 8px 28px var(--shadow); }
+.menu > button { justify-content: space-between; gap: 16px; text-align: left; flex: none; }
+.menu button:disabled { opacity: 0.450; cursor: default; background: transparent; }
+.menu small { color: var(--muted); }
+.menu hr { width: 100%; border: 0; border-top: 1px solid var(--edge); margin: 4px 0; }
+.menu-heading { padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }

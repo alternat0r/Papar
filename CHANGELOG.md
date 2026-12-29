@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Right-click a slide to add one from a preset layout; three new layouts
+
 ## 1.1.0
 
 - Add right-click menu on document tabs with close options

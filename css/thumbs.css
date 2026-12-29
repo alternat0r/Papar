@@ -20,3 +20,8 @@
   .thumb + .thumb { margin-top: 0; }
   .thumb-count, .thumb-actions { display: none; }
 }
+.menu-grid button { flex-direction: column; gap: 4px; width: 112px; padding: 6px; white-space: normal; line-height: 1.2; }
+.layout { position: relative; display: block; width: 96px; background: #fff; border: 1px solid var(--edge); border-radius: 3px; }
+.layout i { position: absolute; border-radius: 1px; }
+.layout i.head { background: linear-gradient(#800000, #800000) center / 80% 3px no-repeat; }
+.layout i.body { border: 1px dashed #b8860b; background: repeating-linear-gradient(#0000 0 4px, #b8860b55 4px 5px); background-clip: content-box; padding: 2px; }

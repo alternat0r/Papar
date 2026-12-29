@@ -1,6 +1,7 @@
 // Left pane: a thumbnail for every slide, with add, duplicate, delete and drag-to-reorder.
 import { el, clone, uid } from '../core/util.js';
 import { app } from '../core/app.js';
+import { openMenu, onMenuRequest } from '../core/menu.js';
 import { makeSlide, LAYOUTS } from '../core/model.js';
 import { renderScaled } from '../core/render.js';
 import { button, select, ribbonGroup } from '../core/ui.js';
@@ -49,6 +50,50 @@ function move(from, to) {
   });
 }
 
+/** A miniature diagram of a layout: solid bars for headings, outlines for text areas. */
+function diagram(layout) {
+  const { width, height } = app.doc;
+  const pct = (v, of) => (v / of) * 100 + '%';
+  return el('span.layout', { style: { aspectRatio: `${width} / ${height}` } },
+    makeSlide(layout, width, height).objects.map((o) => el(o.paras[0].bullet ? 'i.body' : 'i.head', {
+      style: { left: pct(o.x, width), top: pct(o.y, height), width: pct(o.w, width), height: pct(o.h, height) },
+    })));
+}
+
+const layoutItems = () => [
+  { heading: 'New slide' },
+  {
+    grid: Object.entries(LAYOUTS).map(([key, name]) => ({
+      label: name, title: name, run: () => addSlide(key),
+      content: [diagram(key), el('small', name)],
+    })),
+  },
+];
+
+function slideMenu(i, x, y) {
+  app.goto(i); // new slides go after the one that was clicked
+  const n = app.doc.slides.length;
+  openMenu({
+    label: `Options for slide ${i + 1}`, x, y,
+    returnFocus: () => list.children[app.slideIndex],
+    items: [
+      ...layoutItems(),
+      { separator: true },
+      { label: 'Duplicate slide', run: () => duplicate(i) },
+      { label: 'Move up', disabled: i === 0, run: () => move(i, i - 1) },
+      { label: 'Move down', disabled: i === n - 1, run: () => move(i, i + 1) },
+      { label: 'Delete slide', hint: 'Del', disabled: n === 1, run: () => remove(i) },
+    ],
+  });
+}
+
+// Right-clicking empty space in the pane adds after the last slide.
+onMenuRequest(side, (x, y) => {
+  if (!app.doc) return;
+  app.goto(app.doc.slides.length - 1);
+  openMenu({ label: 'New slide', x, y, items: layoutItems() });
+});
+
 function item(slide, i) {
   const node = el('div.thumb', { role: 'option', tabIndex: 0, draggable: true, title: `Slide ${i + 1}` },
     el('span.num', String(i + 1)), renderScaled(slide, app.doc, WIDTH),
@@ -56,6 +101,7 @@ function item(slide, i) {
       button('⧉', (e) => { e.stopPropagation(); duplicate(i); }, { title: 'Duplicate slide', class: 'mini' }),
       button('✕', (e) => { e.stopPropagation(); remove(i); }, { title: 'Delete slide', class: 'mini' })));
   node.dataset.id = slide.id;
+  onMenuRequest(node, (x, y) => slideMenu(i, x, y));
   node.onclick = () => app.goto(i);
   node.onkeydown = (e) => {
     const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];

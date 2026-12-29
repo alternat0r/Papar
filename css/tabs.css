@@ -3,7 +3,3 @@
 .doctab .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doctab[aria-selected="true"] { background: var(--paper); font-weight: 600; box-shadow: inset 0 3px 0 var(--accent); }
 .doctab .dot { color: var(--gold); font-size: 10px; }
-.tabmenu { position: fixed; z-index: 70; display: flex; flex-direction: column; min-width: 220px; padding: 4px; background: var(--paper); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 0 8px 28px var(--shadow); }
-.tabmenu button { justify-content: space-between; gap: 16px; text-align: left; }
-.tabmenu button:disabled { opacity: 0.450; cursor: default; background: transparent; }
-.tabmenu small { color: var(--muted); }
