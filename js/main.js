@@ -11,6 +11,7 @@ import './features/design.js';
 import './features/tables.js';
 import './features/images.js';
 import './features/tabs.js';
+import './features/files.js';
 
 initEditor();
 
