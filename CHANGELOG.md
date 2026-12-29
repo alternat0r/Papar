@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0
+
+- Warn before opening files larger than 50 MB
+
 ## 0.11.0
 
 - Add opening and saving PowerPoint .pptx files
