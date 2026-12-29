@@ -95,7 +95,7 @@ onMenuRequest(side, (x, y) => {
 });
 
 function item(slide, i) {
-  const node = el('div.thumb', { role: 'option', tabIndex: 0, draggable: true, title: `Slide ${i + 1}` },
+  const node = el('div.thumb', { role: 'option', tabIndex: 0, draggable: true, title: `Slide ${i + 1}: right-click for new slide layouts` },
     el('span.num', String(i + 1)), renderScaled(slide, app.doc, WIDTH),
     el('div.tools',
       button('⧉', (e) => { e.stopPropagation(); duplicate(i); }, { title: 'Duplicate slide', class: 'mini' }),

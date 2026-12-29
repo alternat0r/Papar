@@ -51,7 +51,7 @@ function tabMenu(doc, x, y) {
 function draw() {
   const nodes = app.docs.map((doc) => {
     const active = doc.id === app.doc?.id;
-    const tab = el('div.doctab', { role: 'tab', tabIndex: 0, title: doc.name },
+    const tab = el('div.doctab', { role: 'tab', tabIndex: 0, title: `${doc.name}: right-click for close options` },
       el('span.name', doc.name),
       app.session(doc).unsaved ? el('span.dot', { title: 'Not saved to file' }, '●') : null,
       button('✕', (e) => { e.stopPropagation(); close(doc); }, { title: `Close ${doc.name}`, class: 'mini' }));

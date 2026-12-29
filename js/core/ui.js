@@ -138,6 +138,41 @@ export const LABEL_ICONS = {
   'Close all': ['trash'],
 };
 
+// Fuller tooltip text for buttons that do not set their own.
+const LABEL_TIPS = {
+  'Undo': 'Undo (Ctrl+Z)',
+  'Redo': 'Redo (Ctrl+Y)',
+  'Open': 'Open a .pptx file (Ctrl+O)',
+  'Save .pptx': 'Save as PowerPoint (Ctrl+S)',
+  'Duplicate': 'Duplicate the selected object (Ctrl+D)',
+  'Delete': 'Delete the selected object (Del)',
+  'Duplicate slide': 'Make a copy of this slide',
+  'To front': 'Bring above other objects',
+  'To back': 'Send behind other objects',
+  'Text box': 'Add a text box',
+  'Picture': 'Insert a picture from your device',
+  'Table': 'Insert a table and choose its style',
+  'Line': 'Draw a straight line',
+  'Arrow': 'Draw an arrow',
+  'Crop': 'Trim the picture',
+  'Reset crop': 'Show the whole picture again',
+  'Fill slide': 'Stretch the picture over the slide',
+  'Header row': 'Highlight the first row',
+  'Banded rows': 'Shade every other row',
+  'From beginning': 'Present from the first slide (F5)',
+  'From this slide': 'Present from here (Shift+F5)',
+  'Save version': 'Keep a named copy you can restore',
+  'Version history': 'See and restore earlier versions',
+  'PDF': 'Export to PDF (Ctrl+P)',
+  'PNG (this slide)': 'Save this slide as a picture',
+  'PNG (all, .zip)': 'Save every slide as pictures',
+  'New presentation': 'Start a new A4 presentation',
+  'Open .pptx': 'Open a PowerPoint file',
+  'Like it? Share it.': 'Share a link to Papar',
+  'Install': 'Add Papar to your device',
+  'Back to editing': 'Return to your open presentations',
+};
+
 export function button(label, onclick, opts = {}) {
   // Ribbon tab names (Insert, Table, Picture) are not actions, so they get no icon.
   const [auto, iconOnly] = (opts.class !== 'ribbon-tab' && LABEL_ICONS[label]) || [];
@@ -146,7 +181,7 @@ export function button(label, onclick, opts = {}) {
   const b = el('button', {
     type: 'button',
     className: opts.class || '',
-    title: opts.title || (typeof label === 'string' ? label : ''),
+    title: opts.title || LABEL_TIPS[label] || label || '',
     onclick,
     // Keep the text selection alive while pressing toolbar buttons.
     onmousedown: (e) => e.preventDefault(),

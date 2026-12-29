@@ -17,7 +17,8 @@ export const SECTIONS = [
   ['Presenting', `<p>Press <strong>Present</strong> or <kbd>F5</kbd> (<kbd>Shift</kbd>+<kbd>F5</kbd> from the current slide). Move with arrows, space, click or swipe. <kbd>N</kbd> shows your speaker notes, <kbd>B</kbd> blanks the screen, <kbd>Esc</kbd> ends. Each slide can have a Fade, Push, Wipe or Cover transition. Type notes in the box under the slide.</p>`, 'show'],
   ['Versions', `<p>View → <strong>Save version</strong> keeps a named snapshot. Papar also takes one when you open a file, each time you save, and every few minutes while you edit. <strong>Version history</strong> restores any of the last 30; your current state is saved as a version first. Versions live in this browser.</p>`, 'versions'],
   ['Saving and exporting', `<p><strong>Save</strong> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) downloads a .pptx that opens in PowerPoint. Under View you can export a <strong>PDF</strong> (choose “Save as PDF” in the print dialog) or <strong>PNG</strong> pictures.</p>`, null],
-  ['Dark mode, install and share', `<p><strong>Dark</strong> switches the interface between light and dark; slides keep their own colours. <strong>Install</strong> adds Papar to your device so it opens like an app and works offline. <strong>Like it? Share it.</strong> shares a link to Papar, never your documents.</p>`, 'dark'],
+  ['Dark mode, install and share', `<p>Point at any button or item to see what it does.</p>
+<p><strong>Dark</strong> switches the interface between light and dark; slides keep their own colours. <strong>Install</strong> adds Papar to your device so it opens like an app and works offline. <strong>Like it? Share it.</strong> shares a link to Papar, never your documents.</p>`, 'dark'],
   ['Keyboard shortcuts', `<ul>
 <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd> undo, redo</li>
 <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> / <kbd>D</kbd> copy, cut, paste, duplicate objects</li>

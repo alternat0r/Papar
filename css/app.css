@@ -117,3 +117,8 @@ dialog > footer button { border-color: var(--edge); }
 .menu-label { display: inline-flex; align-items: center; gap: 8px; }
 .controls button { padding: 6px 8px; }
 button.mini .icon svg { width: 13px; height: 13px; }
+
+/* tooltip */
+.tooltip { position: fixed; inset: auto; margin: 0; max-width: min(280px, 92vw); padding: 6px 10px; border: 1px solid var(--gold); border-radius: 8px; background: var(--bar); color: var(--bar-text); font-size: 12px; font-weight: 500; line-height: 1.35; overflow: visible; pointer-events: none; box-shadow: 0 6px 18px var(--shadow); }
+.tooltip::before { content: ""; position: absolute; left: var(--arrow); top: -5px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: var(--bar); border-left: 1px solid var(--gold); border-top: 1px solid var(--gold); }
+.tooltip.above::before { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }

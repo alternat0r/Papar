@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- Instant custom tooltips on buttons and items
+
 ## 1.3.0
 
 - Add icons to toolbar, menu and dialog buttons
