@@ -6,6 +6,7 @@ import { APP_VERSION } from './version.js';
 import './features/theme.js';
 import './features/thumbs.js';
 import './features/text.js';
+import './features/shapes.js';
 
 initEditor();
 

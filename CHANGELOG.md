@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- Add shapes and lines
+
 ## 0.5.0
 
 - Add rich text formatting
