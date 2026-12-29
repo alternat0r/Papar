@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Add dark mode toggle on the home page and editor
+
 ## 0.1.0
 
 - Add app shell and A4 slide editor that fits the screen width

@@ -3,6 +3,7 @@ import { newDoc } from './core/model.js';
 import { button, homeAction, headerButton, showHome } from './core/ui.js';
 import { initEditor } from './core/editor.js';
 import { APP_VERSION } from './version.js';
+import './features/theme.js';
 
 initEditor();
 
