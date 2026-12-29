@@ -9,6 +9,7 @@ import './features/text.js';
 import './features/shapes.js';
 import './features/design.js';
 import './features/tables.js';
+import './features/images.js';
 
 initEditor();
 

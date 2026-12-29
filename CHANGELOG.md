@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- Add pictures with cropping
+
 ## 0.8.0
 
 - Add tables with preset styles
