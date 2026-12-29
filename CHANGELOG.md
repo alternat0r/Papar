@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+
+- Add find and replace
+
 ## 0.16.0
 
 - Add slide show, transitions and speaker notes

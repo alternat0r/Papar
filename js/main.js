@@ -17,6 +17,7 @@ import './features/dnd.js';
 import './features/recent.js';
 import './features/versions.js';
 import './features/show.js';
+import './features/find.js';
 
 initEditor();
 
