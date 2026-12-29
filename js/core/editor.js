@@ -411,14 +411,14 @@ export function initEditor() {
   app.on('editorShown', status);
 
   ribbonGroup('Home', 'History', [
-    button('Undo', () => app.step(-1), { icon: 'undo' }),
-    button('Redo', () => app.step(1), { icon: 'redo' }),
+    button('Undo', () => app.step(-1), { icon: 'undo', class: 'compact' }),
+    button('Redo', () => app.step(1), { icon: 'redo', class: 'compact' }),
   ], { order: 1 });
   ribbonGroup('Home', 'Arrange', [
-    button('To front', () => commands.order(true)),
-    button('To back', () => commands.order(false)),
-    button('Duplicate', commands.duplicate),
-    button('Delete', commands.delete),
+    button('To front', () => commands.order(true), { class: 'compact' }),
+    button('To back', () => commands.order(false), { class: 'compact' }),
+    button('Duplicate', commands.duplicate, { class: 'compact' }),
+    button('Delete', commands.delete, { class: 'compact' }),
   ], { order: 60 });
   ribbonGroup('Insert', 'Text', [
     button('Text box', () => app.doc && app.addObject({

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Show self-explanatory ribbon buttons as icons so the toolbar stays short
+
 ## 1.4.0
 
 - Instant custom tooltips on buttons and items

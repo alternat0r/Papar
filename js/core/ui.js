@@ -187,6 +187,8 @@ export function button(label, onclick, opts = {}) {
     onmousedown: (e) => e.preventDefault(),
   }, name ? icon(name) : null, text ? el('span', text) : null);
   if (opts.id) b.id = opts.id;
+  // Compact buttons show only their icon; the name stays for tooltips and screen readers.
+  if (opts.class === 'compact') b.setAttribute('aria-label', label);
   if (!text) b.setAttribute('aria-label', opts.title || label);
   return b;
 }

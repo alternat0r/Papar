@@ -59,7 +59,7 @@ const pick = () => picker.click();
 homeAction(button('Open .pptx', pick, { icon: 'open', class: 'outline' }), 2);
 headerButton('editor', button('Open', pick, { icon: 'open', title: 'Open .pptx (Ctrl+O)' }), 2);
 headerButton('editor', button('Save', save, { icon: 'save', title: 'Save as .pptx (Ctrl+S)' }), 3);
-ribbonGroup('Home', 'File', [button('Open', pick), button('Save .pptx', save)], { order: 2 });
+ribbonGroup('Home', 'File', [button('Open', pick, { class: 'compact' }), button('Save .pptx', save, { class: 'compact' })], { order: 2 });
 
 document.addEventListener('keydown', (e) => {
   if (!(e.ctrlKey || e.metaKey)) return;

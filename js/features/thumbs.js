@@ -149,4 +149,4 @@ const layouts = select('New slide layout', [['', 'New slide…'], ...Object.entr
   if (v) addSlide(v);
   layouts.value = '';
 });
-ribbonGroup('Home', 'Slides', [layouts, button('Duplicate slide', () => duplicate(app.slideIndex))], { order: 5 });
+ribbonGroup('Home', 'Slides', [layouts, button('Duplicate slide', () => duplicate(app.slideIndex), { class: 'compact' })], { order: 5 });
