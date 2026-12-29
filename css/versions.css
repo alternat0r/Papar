@@ -1,0 +1,4 @@
+dialog.wide { width: min(640px, 94vw); }
+.versions { display: flex; flex-direction: column; gap: 8px; }
+.version { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--edge); border-radius: 12px; }
+.version .info { display: flex; flex-direction: column; flex: 1; min-width: 0; }

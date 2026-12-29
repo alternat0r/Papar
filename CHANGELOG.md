@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0
+
+- Add version history
+
 ## 0.14.0
 
 - Keep the 20 most recent documents

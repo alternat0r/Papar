@@ -15,6 +15,7 @@ import './features/files.js';
 import './features/sizecheck.js';
 import './features/dnd.js';
 import './features/recent.js';
+import './features/versions.js';
 
 initEditor();
 
