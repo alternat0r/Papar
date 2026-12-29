@@ -1,15 +1,18 @@
-// Export to PDF (through the browser's print dialog) and to PNG pictures.
+// Printing, and pictures of slides: canvas rendering and PNG export.
 import { el, download, loadImage } from '../core/util.js';
 import { app } from '../core/app.js';
 import { renderSlide } from '../core/render.js';
 import { button, ribbonGroup, toast } from '../core/ui.js';
 
-function printPDF() {
+/** Print through the browser. `watermark` is an optional transparent picture laid over each page. */
+export function printSlides(watermark) {
   if (!app.doc) return;
   app.flush();
   const doc = app.doc;
   const mm = (v) => ((v * 25.4) / 96).toFixed(2) + 'mm';
-  const host = el('div#printHost', doc.slides.map((s) => el('div.print-page', { style: { width: doc.width + 'px', height: doc.height + 'px' } }, renderSlide(s, doc))));
+  const host = el('div#printHost', doc.slides.map((s) => el('div.print-page', { style: { width: doc.width + 'px', height: doc.height + 'px', position: 'relative' } },
+    renderSlide(s, doc),
+    watermark ? el('img', { src: watermark, alt: '', style: { position: 'absolute', inset: '0', width: '100%', height: '100%' } }) : null)));
   const page = el('style', `@page { size: ${mm(doc.width)} ${mm(doc.height)}; margin: 0; }
     #printHost { display: none; }
     @media print {
@@ -31,8 +34,8 @@ function printPDF() {
   setTimeout(() => window.print(), 100);
 }
 
-/** Draw one slide to a PNG by embedding its HTML in an SVG image. */
-export async function slideToPNG(slide, doc, scale = 2) {
+/** Draw one slide to a canvas by embedding its HTML in an SVG image. */
+export async function slideToCanvas(slide, doc, scale = 2) {
   const css = await (await fetch('css/slide.css')).text();
   const node = renderSlide(slide, doc);
   const markup = new XMLSerializer().serializeToString(node);
@@ -41,6 +44,11 @@ export async function slideToPNG(slide, doc, scale = 2) {
   await img.decode();
   const canvas = el('canvas', { width: Math.round(doc.width * scale), height: Math.round(doc.height * scale) });
   canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+export async function slideToPNG(slide, doc, scale = 2) {
+  const canvas = await slideToCanvas(slide, doc, scale);
   return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('No image produced'))), 'image/png'));
 }
 
@@ -61,13 +69,6 @@ async function exportPNG(all) {
 }
 
 ribbonGroup('View', 'Export', [
-  button('PDF', printPDF, { title: 'Export to PDF (Ctrl+P)' }),
   button('PNG (this slide)', () => exportPNG(false)),
   button('PNG (all, .zip)', () => exportPNG(true)),
 ], { order: 2 });
-document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'p' && !document.querySelector('#editor').hidden) {
-    e.preventDefault();
-    printPDF();
-  }
-});

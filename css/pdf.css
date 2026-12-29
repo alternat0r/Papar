@@ -1,0 +1,14 @@
+.pdf-form fieldset { margin: 0 0 8px; padding: 4px 12px 8px; border: 1px solid var(--edge); border-radius: 10px; }
+.pdf-form legend { padding: 0 6px; font-weight: 600; color: var(--accent); }
+.pdf-form label { display: flex; flex-direction: column; gap: 3px; margin: 4px 0; font-size: 13px; }
+.pdf-form label.inline { flex-direction: row; align-items: center; gap: 6px; }
+.pdf-form .row { margin: 0; }
+.pdf-form .row label { flex: 1; }
+.pdf-form input[type="password"] { background: var(--paper); border: 1px solid var(--edge); border-radius: 8px; padding: 5px 8px; }
+.pdf-form p { margin: 4px 0 0; font-size: 12px; }
+.pdf-preview { display: flex; justify-content: center; margin-bottom: 8px; }
+.pdf-form .pdf-actions { position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 10px 16px; background: var(--paper); border-top: 1px solid var(--edge); }
+.pdf-preview canvas { max-width: 100%; max-height: 20dvh; border: 1px solid var(--edge); box-shadow: 0 2px 10px var(--shadow); }
+.pdf-error:empty { display: none; }
+.pdf-error { color: var(--danger); font-weight: 600; }
+.pdf-actions { display: flex; gap: 8px; align-items: center; }

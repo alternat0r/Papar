@@ -17,7 +17,8 @@ presentation maker with no server and no account: your files stay on your device
 - Tables with preset styles, pictures with non-destructive cropping
 - Slide show with transitions and speaker notes
 - 20 most recent documents, with version history
-- Find and replace; export to PDF and PNG
+- Find and replace; export to PNG
+- Save as PDF, with an optional password (AES-256) and watermark
 - Light and dark mode, installable and usable offline
 
 The full user guide, with screenshots, is under **About** in the app.

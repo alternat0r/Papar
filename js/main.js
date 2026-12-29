@@ -20,6 +20,7 @@ import './features/versions.js';
 import './features/show.js';
 import './features/find.js';
 import './features/export.js';
+import './features/pdf.js';
 import './features/share.js';
 import './features/install.js';
 import './features/about.js';

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- Save as PDF with an optional password and watermark
+
 ## 1.5.0
 
 - Show a small notice when there is a new update

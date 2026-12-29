@@ -16,14 +16,15 @@ export const SECTIONS = [
   ['Pictures and cropping', `<p>Insert → Picture, drop a picture on the window, or paste one. Select it and choose <strong>Picture → Crop</strong> (or double-click). Drag the frame or its handles, or pick 1:1, 4:3 or 16:9. Cropping keeps the original, so you can crop again or reset it.</p>`, 'crop'],
   ['Presenting', `<p>Press <strong>Present</strong> or <kbd>F5</kbd> (<kbd>Shift</kbd>+<kbd>F5</kbd> from the current slide). Move with arrows, space, click or swipe. <kbd>N</kbd> shows your speaker notes, <kbd>B</kbd> blanks the screen, <kbd>Esc</kbd> ends. Each slide can have a Fade, Push, Wipe or Cover transition. Type notes in the box under the slide.</p>`, 'show'],
   ['Versions', `<p>View → <strong>Save version</strong> keeps a named snapshot. Papar also takes one when you open a file, each time you save, and every few minutes while you edit. <strong>Version history</strong> restores any of the last 30; your current state is saved as a version first. Versions live in this browser.</p>`, 'versions'],
-  ['Saving and exporting', `<p><strong>Save</strong> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) downloads a .pptx that opens in PowerPoint. Under View you can export a <strong>PDF</strong> (choose “Save as PDF” in the print dialog) or <strong>PNG</strong> pictures.</p>`, null],
+  ['Saving and exporting', `<p><strong>Save</strong> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) downloads a .pptx that opens in PowerPoint. Under View you can export <strong>PNG</strong> pictures.</p>
+<p><strong>PDF</strong> (top bar, or <kbd>Ctrl</kbd>+<kbd>P</kbd>) saves all slides as a PDF. You can add a <strong>watermark</strong> (diagonal, repeated or in the corner) and a <strong>password</strong> needed to open the file, encrypted with AES-256. A forgotten password cannot be recovered. Pages are saved as pictures, so their text cannot be selected or searched; use <strong>Print</strong> in the same window if you need that (printing cannot set a password). The password protects only the PDF, not the .pptx or the copy kept in this browser.</p>`, 'pdf'],
   ['Dark mode, install and share', `<p>Point at any button or item to see what it does.</p>
 <p>When a newer Papar is published, a small notice offers <strong>Reload</strong>; your open presentations come back afterwards.</p>
 <p><strong>Dark</strong> switches the interface between light and dark; slides keep their own colours. <strong>Install</strong> adds Papar to your device so it opens like an app and works offline. <strong>Like it? Share it.</strong> shares a link to Papar, never your documents.</p>`, 'dark'],
   ['Keyboard shortcuts', `<ul>
 <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd> undo, redo</li>
 <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> / <kbd>D</kbd> copy, cut, paste, duplicate objects</li>
-<li><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>S</kbd> / <kbd>F</kbd> / <kbd>P</kbd> open, save, find, PDF</li>
+<li><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>S</kbd> / <kbd>F</kbd> / <kbd>P</kbd> open, save, find, save as PDF</li>
 <li>Arrows nudge the selection (<kbd>Shift</kbd> for bigger steps); <kbd>Delete</kbd> removes it</li>
 <li><kbd>PageUp</kbd> / <kbd>PageDown</kbd> previous, next slide</li></ul>`, null],
   ['Limits and privacy', `<p>Papar covers everyday slides, not all of PowerPoint. When opening a file, <strong>charts, SmartArt, video, audio, animations and EMF/WMF pictures are not kept</strong>; grouped objects are ungrouped, and some theme effects and fonts may look different. Keep your original file. Old .ppt files are not supported.</p>
