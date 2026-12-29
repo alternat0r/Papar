@@ -1,0 +1,10 @@
+dialog.about-dialog { width: min(1000px, 96vw); height: 90dvh; }
+.about-dialog .dialog-body { padding: 0; flex: 1; min-height: 0; overflow: hidden; }
+.about { display: flex; height: 100%; }
+.about-toc { display: flex; flex-direction: column; flex: none; width: 210px; overflow: auto; padding: 8px; border-right: 1px solid var(--edge); }
+.about-toc button { justify-content: flex-start; text-align: left; white-space: normal; }
+.about-body { flex: 1; overflow: auto; padding: 4px 20px 24px; }
+.about-body h3 { color: var(--accent); margin-bottom: 4px; }
+.about-body img { max-width: 100%; border: 1px solid var(--edge); border-radius: 10px; box-shadow: 0 4px 16px var(--shadow); }
+.about-body kbd { border: 1px solid var(--edge); border-radius: 4px; padding: 0 5px; background: var(--soft); font-size: 12px; }
+@media (max-width: 700px) { .about-toc { display: none; } .about-body { padding: 4px 12px 20px; } }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0
+
+- Add About user guide with screenshots and README
+
 ## 0.20.0
 
 - Add Install button and offline support
