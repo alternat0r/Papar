@@ -3,7 +3,7 @@ import { el, debounce } from '../core/util.js';
 import { app } from '../core/app.js';
 import { db } from '../core/db.js';
 import { renderScaled } from '../core/render.js';
-import { button, homeSection, confirmDialog, toast } from '../core/ui.js';
+import { button, homeSection, confirmDialog, toast, showHome } from '../core/ui.js';
 
 export const MAX_RECENT = 20;
 const list = el('div.recent-grid');
@@ -21,10 +21,12 @@ async function store(doc) {
       await db.delete('recent', old.id);
       app.emit('forgotten', old.id);
     }
+    return true;
   } catch (err) {
     console.warn(err);
     if (!warned) toast('This browser has no room to keep a copy. Save as .pptx to keep your work.', 'error');
     warned = true;
+    return false;
   }
 }
 
@@ -50,6 +52,37 @@ app.on('home', async () => {
   draw();
 });
 document.addEventListener('visibilitychange', () => document.hidden && flushSaves());
+
+// Before an update reload: store every open presentation and remember which were open.
+const REOPEN = 'papar-reopen';
+app.keepForReload = async () => {
+  app.flush();
+  autosave.cancel();
+  dirty.clear();
+  let stored = true;
+  for (const doc of app.docs) stored = (await store(doc)) && stored;
+  sessionStorage.setItem(REOPEN, JSON.stringify({
+    active: app.doc?.id,
+    atHome: document.querySelector('#editor').hidden,
+    docs: app.docs.map((d) => ({ id: d.id, slide: app.session(d).slide, unsaved: app.session(d).unsaved })),
+  }));
+  // If something could not be stored, leave the browser's "unsaved changes" warning in place.
+  app.reloading = stored;
+};
+
+app.on('ready', async () => {
+  const kept = JSON.parse(sessionStorage.getItem(REOPEN) || 'null');
+  sessionStorage.removeItem(REOPEN);
+  if (!kept) return;
+  for (const item of kept.docs) {
+    const entry = await db.get('recent', item.id);
+    if (!entry) continue;
+    Object.assign(app.session(entry.doc), { slide: item.slide, unsaved: item.unsaved });
+    app.openDoc(entry.doc);
+  }
+  if (app.docs.some((d) => d.id === kept.active)) app.activate(kept.active);
+  if (kept.atHome) showHome(true);
+});
 
 async function openRecent(id) {
   if (app.docs.some((d) => d.id === id)) return app.activate(id);

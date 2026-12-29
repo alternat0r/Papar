@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Show a small notice when there is a new update
+
 ## 1.4.1
 
 - Show self-explanatory ribbon buttons as icons so the toolbar stays short

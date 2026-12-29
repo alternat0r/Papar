@@ -23,6 +23,7 @@ import './features/export.js';
 import './features/share.js';
 import './features/install.js';
 import './features/about.js';
+import './features/update.js';
 
 initEditor();
 
@@ -49,5 +50,6 @@ app.emit('ready');
 
 window.addEventListener('beforeunload', (e) => {
   app.flush();
+  if (app.reloading) return; // the update notice has already stored everything
   if (app.docs.some((d) => app.session(d).unsaved)) e.preventDefault();
 });

@@ -1,5 +1,5 @@
 // Offline support: always try the network first so updates arrive, fall back to the cache.
-const CACHE = 'papar-v1';
+const CACHE = 'papar-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
@@ -11,9 +11,11 @@ self.addEventListener('activate', (event) => {
 });
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  // `no-store` is the update check: it must reach the server and is not worth caching.
+  if (request.method !== 'GET' || request.cache === 'no-store' || new URL(request.url).origin !== location.origin) return;
   event.respondWith(
-    fetch(request)
+    // Revalidate, so the hosting's ten-minute cache cannot serve a mix of old and new files.
+    fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
