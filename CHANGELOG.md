@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+- Add tables with preset styles
+
 ## 0.7.0
 
 - Add themes, backgrounds, slide sizes and layouts

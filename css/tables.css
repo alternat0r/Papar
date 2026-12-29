@@ -1,0 +1,9 @@
+.ribbon-gallery .table-gallery { display: flex; }
+.ribbon-gallery .table-gallery button { padding: 3px; }
+.ribbon-gallery .table-gallery table { width: 42px; height: 28px; }
+.table-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.table-gallery button { padding: 6px; border-color: var(--edge); }
+.table-gallery button[aria-selected="true"] { border: 2px solid var(--accent); background: var(--soft); }
+.table-gallery table { width: 100%; height: 48px; border-collapse: collapse; }
+.table-gallery td { padding: 2px; }
+.table-gallery i { display: block; height: 2px; width: 70%; margin: auto; }
