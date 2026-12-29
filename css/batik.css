@@ -1,0 +1,5 @@
+/* Batik "bunga tanjung & paku-pakis" backdrop for the home page. */
+.hero { background: url("../assets/batik-light.svg") center top / 240px; border-bottom: 6px solid var(--gold); }
+:root[data-theme="dark"] .hero { background-image: url("../assets/batik-dark.svg"); }
+/* Pucuk rebung (bamboo shoot) border below the cloth. */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background-color: var(--bg); background-image: conic-gradient(from 150deg at 50% 0, var(--accent) 60deg, transparent 0); background-position: 0 100%; background-size: 18px 16px; background-repeat: repeat-x; transform: scaleY(-1); }

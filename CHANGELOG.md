@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Add Malaysian batik home page background
+
 ## 0.2.0
 
 - Add dark mode toggle on the home page and editor
