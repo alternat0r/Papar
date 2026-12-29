@@ -1,0 +1,2 @@
+.dropveil { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: #80000066; pointer-events: none; }
+.dropveil div { padding: 28px 36px; border: 3px dashed var(--accent); border-radius: 20px; background: var(--paper); font-size: 18px; font-weight: 700; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+- Add drag and drop to open files
+
 ## 0.12.0
 
 - Warn before opening files larger than 50 MB

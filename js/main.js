@@ -13,6 +13,7 @@ import './features/images.js';
 import './features/tabs.js';
 import './features/files.js';
 import './features/sizecheck.js';
+import './features/dnd.js';
 
 initEditor();
 
