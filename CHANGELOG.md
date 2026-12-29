@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+- Add themes, backgrounds, slide sizes and layouts
+
 ## 0.6.0
 
 - Add shapes and lines

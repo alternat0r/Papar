@@ -7,6 +7,7 @@ import './features/theme.js';
 import './features/thumbs.js';
 import './features/text.js';
 import './features/shapes.js';
+import './features/design.js';
 
 initEditor();
 
