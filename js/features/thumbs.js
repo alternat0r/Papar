@@ -134,7 +134,17 @@ function mark() {
 function draw() {
   if (!app.doc) return;
   const scroll = list.scrollTop;
-  list.replaceChildren(...app.doc.slides.map(item));
+  // Keep thumbnails that look the same. Replacing one while it is being clicked (saving notes
+  // does a redraw on the way) would swallow the click.
+  const old = new Map([...list.children].map((n) => [n.signature, n]));
+  const nodes = app.doc.slides.map((slide, i) => {
+    const signature = JSON.stringify([app.doc.id, i, app.doc.width, app.doc.height, { ...slide, notes: '' }]);
+    const node = old.get(signature) || item(slide, i);
+    node.signature = signature;
+    return node;
+  });
+  list.querySelectorAll(':scope > .thumb').forEach((n) => nodes.includes(n) || n.remove());
+  nodes.forEach((n, i) => list.children[i] !== n && list.insertBefore(n, list.children[i] || null));
   list.scrollTop = scroll;
   const n = app.doc.slides.length;
   count.textContent = `${n} slide${n === 1 ? '' : 's'}`;

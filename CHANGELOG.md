@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+
+- Fix a thumbnail click being lost right after typing notes
+
 ## 1.7.0
 
 - Make the speaker notes box adjustable in height
