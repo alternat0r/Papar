@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- Make the speaker notes box adjustable in height
+
 ## 1.6.1
 
 - Add faded batik decoration to the top bar of an open presentation

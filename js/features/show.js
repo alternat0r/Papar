@@ -5,9 +5,54 @@ import { renderSlide } from '../core/render.js';
 import { button, select, headerButton, ribbonGroup } from '../core/ui.js';
 
 // ----- speaker notes under the slide -----
-const notes = el('textarea.notes', { placeholder: 'Speaker notes for this slide…', rows: 2 });
+const notes = el('textarea.notes', { placeholder: 'Speaker notes for this slide…' });
 notes.setAttribute('aria-label', 'Speaker notes');
-document.querySelector('#notesArea').append(notes);
+
+// A handle along the top edge changes the height; the choice is remembered.
+const DEFAULT_HEIGHT = 56;
+const MIN_HEIGHT = 32;
+const main = document.querySelector('#main');
+const handle = el('div.notes-handle', { role: 'separator', tabIndex: 0, title: 'Drag to resize notes (double-click to reset)' });
+handle.setAttribute('aria-orientation', 'horizontal');
+handle.setAttribute('aria-label', 'Notes height');
+let wanted = Number(localStorage.getItem('papar-notes-height')) || DEFAULT_HEIGHT;
+
+// Always leave some of the slide in view.
+const maxHeight = () => (main.clientHeight ? Math.max(MIN_HEIGHT, main.clientHeight - 160) : Infinity);
+function setHeight(px, remember = true) {
+  const height = Math.round(Math.min(maxHeight(), Math.max(MIN_HEIGHT, px)));
+  notes.style.height = height + 'px';
+  handle.setAttribute('aria-valuenow', String(height));
+  if (!remember) return;
+  wanted = height;
+  localStorage.setItem('papar-notes-height', String(height));
+}
+
+handle.onpointerdown = (e) => {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  const start = notes.offsetHeight;
+  handle.setPointerCapture(e.pointerId);
+  handle.classList.add('dragging');
+  handle.onpointermove = (ev) => setHeight(start + e.clientY - ev.clientY);
+  handle.onlostpointercapture = () => {
+    handle.onpointermove = null;
+    handle.classList.remove('dragging');
+  };
+};
+handle.ondblclick = () => setHeight(DEFAULT_HEIGHT);
+handle.onkeydown = (e) => {
+  const step = e.shiftKey ? 80 : 20;
+  const next = { ArrowUp: notes.offsetHeight + step, ArrowDown: notes.offsetHeight - step, Home: MIN_HEIGHT, End: maxHeight() }[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  e.stopPropagation(); // arrows here must not change slide
+  setHeight(next);
+};
+document.querySelector('#notesArea').append(handle, notes);
+setHeight(wanted, false);
+// A smaller window squeezes the box without forgetting the preferred height.
+new ResizeObserver(() => main.clientHeight && setHeight(wanted, false)).observe(main);
 let before = null;
 let owner = null;
 notes.onfocus = () => {
