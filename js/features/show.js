@@ -1,84 +1,10 @@
-// Full-screen slide show with transitions, presenter notes, and speaker notes editing.
-import { el, debounce } from '../core/util.js';
+// Full-screen slide show with transitions and presenter notes.
+import { el } from '../core/util.js';
 import { app } from '../core/app.js';
 import { renderSlide } from '../core/render.js';
+import { notesParas, parasText } from '../core/model.js';
+import { toDOM } from '../core/richtext.js';
 import { button, select, headerButton, ribbonGroup } from '../core/ui.js';
-
-// ----- speaker notes under the slide -----
-const notes = el('textarea.notes', { placeholder: 'Speaker notes for this slide…' });
-notes.setAttribute('aria-label', 'Speaker notes');
-
-// A handle along the top edge changes the height; the choice is remembered.
-const DEFAULT_HEIGHT = 56;
-const MIN_HEIGHT = 32;
-const main = document.querySelector('#main');
-const handle = el('div.notes-handle', { role: 'separator', tabIndex: 0, title: 'Drag to resize notes (double-click to reset)' });
-handle.setAttribute('aria-orientation', 'horizontal');
-handle.setAttribute('aria-label', 'Notes height');
-let wanted = Number(localStorage.getItem('papar-notes-height')) || DEFAULT_HEIGHT;
-
-// Always leave some of the slide in view.
-const maxHeight = () => (main.clientHeight ? Math.max(MIN_HEIGHT, main.clientHeight - 160) : Infinity);
-function setHeight(px, remember = true) {
-  const height = Math.round(Math.min(maxHeight(), Math.max(MIN_HEIGHT, px)));
-  notes.style.height = height + 'px';
-  handle.setAttribute('aria-valuenow', String(height));
-  if (!remember) return;
-  wanted = height;
-  localStorage.setItem('papar-notes-height', String(height));
-}
-
-handle.onpointerdown = (e) => {
-  if (e.button !== 0) return;
-  e.preventDefault();
-  const start = notes.offsetHeight;
-  handle.setPointerCapture(e.pointerId);
-  handle.classList.add('dragging');
-  handle.onpointermove = (ev) => setHeight(start + e.clientY - ev.clientY);
-  handle.onlostpointercapture = () => {
-    handle.onpointermove = null;
-    handle.classList.remove('dragging');
-  };
-};
-handle.ondblclick = () => setHeight(DEFAULT_HEIGHT);
-handle.onkeydown = (e) => {
-  const step = e.shiftKey ? 80 : 20;
-  const next = { ArrowUp: notes.offsetHeight + step, ArrowDown: notes.offsetHeight - step, Home: MIN_HEIGHT, End: maxHeight() }[e.key];
-  if (next === undefined) return;
-  e.preventDefault();
-  e.stopPropagation(); // arrows here must not change slide
-  setHeight(next);
-};
-document.querySelector('#notesArea').append(handle, notes);
-setHeight(wanted, false);
-// A smaller window squeezes the box without forgetting the preferred height.
-new ResizeObserver(() => main.clientHeight && setHeight(wanted, false)).observe(main);
-let before = null;
-let owner = null;
-notes.onfocus = () => {
-  before = app.snapshot();
-  owner = app.slide;
-};
-const commitNotes = () => {
-  if (!owner || owner.notes === notes.value) return;
-  app.checkpoint(before);
-  owner.notes = notes.value;
-  before = app.snapshot();
-  app.session().unsaved = true;
-  app.emit('notes');
-  app.emit('change', app.doc);
-};
-const later = debounce(commitNotes, 600);
-notes.oninput = later;
-notes.onblur = () => {
-  later.cancel();
-  commitNotes();
-  owner = null;
-};
-const fill = () => {
-  if (document.activeElement !== notes) notes.value = app.slide?.notes || '';
-};
-for (const e of ['slide', 'editorShown', 'change']) app.on(e, fill);
 
 // ----- transitions -----
 const TRANSITIONS = [['none', 'None'], ['fade', 'Fade'], ['push', 'Push'], ['wipe', 'Wipe'], ['cover', 'Cover']];
@@ -97,7 +23,7 @@ export function present(from = 0) {
   let index = from;
   let showNotes = false;
   const stage = el('div.show-stage');
-  const noteBox = el('div.show-notes', { hidden: true });
+  const noteBox = el('div.show-notes.tx', { hidden: true });
   const counter = el('span');
   const overlay = el('div.show', { tabIndex: 0, role: 'dialog', 'aria-label': 'Slide show' }, stage, noteBox,
     el('div.show-bar',
@@ -123,7 +49,9 @@ export function present(from = 0) {
     fit();
     setTimeout(() => old.forEach((n) => n.remove()), animate ? 450 : 0);
     counter.textContent = `${index + 1} / ${doc.slides.length}`;
-    noteBox.textContent = slide.notes || 'No notes for this slide.';
+    const notes = notesParas(slide);
+    if (parasText(notes).trim()) toDOM(notes, noteBox);
+    else noteBox.textContent = 'No notes for this slide.';
   }
   function go(i) {
     if (i >= doc.slides.length) return end();

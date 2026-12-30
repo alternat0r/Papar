@@ -1,4 +1,4 @@
-// Find and replace across every slide, including shapes, tables and notes.
+// Find and replace across every slide: text boxes, shapes and tables.
 import { el } from '../core/util.js';
 import { app } from '../core/app.js';
 import { button, dialog, ribbonGroup } from '../core/ui.js';

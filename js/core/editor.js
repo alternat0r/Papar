@@ -344,7 +344,7 @@ function onKey(e) {
     }
     return;
   }
-  if (e.target.matches('input, select, textarea') || (e.target.matches('button') && (key === 'enter' || key === ' '))) return;
+  if (e.target.isContentEditable || e.target.matches('input, select, textarea') || (e.target.matches('button') && (key === 'enter' || key === ' '))) return;
   const nudge = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[key];
   let handled = true;
   if (mod && key === 'z') app.step(e.shiftKey ? 1 : -1);

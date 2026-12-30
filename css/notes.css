@@ -1,0 +1,12 @@
+#notesArea { flex: none; background: var(--paper); }
+.notes-handle { display: flex; align-items: center; justify-content: center; height: 10px; border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); cursor: ns-resize; touch-action: none; }
+.notes-handle::before { content: ""; width: 44px; height: 3px; border-radius: 2px; background: var(--muted); opacity: 0.500; }
+.notes-handle:hover, .notes-handle.dragging { background: var(--soft); }
+.notes-handle:hover::before, .notes-handle.dragging::before { background: var(--accent); opacity: 1; }
+.notes-tools { display: flex; align-items: center; gap: 2px; padding: 1px 8px; overflow-x: auto; scrollbar-width: thin; }
+.notes-tools button { padding: 3px 7px; }
+.notes-tools .color label { padding: 2px 5px; font-size: 12px; }
+.notes-tools .color input { width: 24px; height: 20px; }
+.notes.tx { position: relative; overflow-y: auto; padding: 4px 12px 6px; line-height: 1.35; font-size: 16px; }
+.notes.empty::before { content: attr(data-placeholder); position: absolute; left: 12px; top: 4px; color: var(--muted); pointer-events: none; }
+.notes:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }

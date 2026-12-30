@@ -6,6 +6,7 @@ const $ = (s) => document.querySelector(s);
 
 export const icon = (name) => {
   const paths = {
+    eraser: '<path d="M4 15l9-9 7 7-7 7H9zM9 10l7 7M13 20h8"/>',
     duplicate: '<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',
     trash: '<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
     front: '<path d="M9 9h11v11H9z" fill="currentColor"/><path d="M4 15V4h11v2"/>',
@@ -105,6 +106,7 @@ export const LABEL_ICONS = {
   'Version history': ['history'],
   'Save as PDF': ['pdf'],
   'Save PDF': ['save'],
+  'Clear': ['eraser'],
   'Print': ['pdf'],
   'PDF': ['pdf'],
   'PNG (this slide)': ['image'],

@@ -1,5 +1,5 @@
 // Builds a PowerPoint (.pptx, Office Open XML) package from a Papar document.
-import { EMU } from '../core/model.js';
+import { EMU, notesParas, parasText } from '../core/model.js';
 import { cellLook } from '../core/tablestyles.js';
 
 const emu = (px) => Math.round(px * EMU);
@@ -119,7 +119,8 @@ export async function writePptx(doc) {
     zip.file(path, xml);
     overrides.push(`<Override PartName="/${path}" ContentType="${type}"/>`);
   };
-  const hasNotes = doc.slides.some((s) => s.notes?.trim());
+  const noted = (s) => parasText(notesParas(s)).trim() !== '';
+  const hasNotes = doc.slides.some(noted);
 
   doc.slides.forEach((slide, index) => {
     const n = index + 1;
@@ -144,9 +145,9 @@ export async function writePptx(doc) {
       return picture(o, id, rid);
     }).join('');
 
-    if (slide.notes?.trim()) {
+    if (noted(slide)) {
       slideRels.push(['rId' + (slideRels.length + 1), 'notesSlide', `../notesSlides/notesSlide${n}.xml`]);
-      const text = slide.notes.split('\n').map((t) => `<a:p><a:r><a:rPr lang="en-US"/><a:t>${esc(t)}</a:t></a:r></a:p>`).join('');
+      const text = paragraphs(notesParas(slide));
       part(`ppt/notesSlides/notesSlide${n}.xml`, CT + 'presentationml.notesSlide+xml',
         `${HEAD}<p:notes ${NS}><p:cSld><p:spTree>${GROUP}<p:sp><p:nvSpPr><p:cNvPr id="2" name="Notes"/><p:cNvSpPr/><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>${text}</p:txBody></p:sp></p:spTree></p:cSld></p:notes>`);
       zip.file(`ppt/notesSlides/_rels/notesSlide${n}.xml.rels`, rels([['rId1', 'notesMaster', '../notesMasters/notesMaster1.xml'], ['rId2', 'slide', `../slides/slide${n}.xml`]]));

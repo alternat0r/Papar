@@ -136,7 +136,7 @@ export async function readPptx(file) {
         let font = get((n) => attr(kid(n, 'latin'), 'typeface'));
         if (font?.startsWith('+')) font = ctx.theme.fonts[font.slice(1, 3)];
         const run = {
-          size: ((Number(get((n) => attr(n, 'sz'))) || 1800) / 100) * ctx.fontScale,
+          size: ((Number(get((n) => attr(n, 'sz'))) || (ctx.defaultSize || 18) * 100) / 100) * ctx.fontScale,
           b: flag('b') || undefined,
           i: flag('i') || undefined,
           u: (u && u !== 'none') || undefined,
@@ -378,7 +378,10 @@ export async function readPptx(file) {
 
     const notes = await xml(relByType(rels, 'notesSlide') || '');
     const notesBody = all(notes, 'sp').find((s) => attr(phOf(s), 'type') === 'body');
-    slide.notes = all(notesBody, 'p').map((p) => all(p, 't').map((n) => n.textContent).join('')).join('\n').trim();
+    const written = paragraphs(kid(notesBody, 'txBody'), [], { ...ctx, defaultStyle: null, textColor: undefined, fontScale: 1, defaultSize: 12 });
+    // Plain black is the default; dropping it keeps notes readable in dark mode.
+    written.forEach((p) => p.runs.forEach((r) => r.color === '#000000' && delete r.color));
+    slide.notes = written.some((p) => p.runs.some((r) => r.t.trim())) ? written : '';
 
     doc.slides.push(slide);
   }

@@ -76,5 +76,9 @@ export const addMedia = (doc, dataURL) => {
   return id;
 };
 
+/** Speaker notes are paragraphs; older documents stored them as one plain string. */
+export const notesParas = (slide, size = 12) =>
+  Array.isArray(slide?.notes) ? slide.notes : String(slide?.notes || '').split('\n').map((line) => para(line, {}, { size }));
+
 export const paraText = (p) => p.runs.map((r) => r.t).join('');
 export const parasText = (paras) => (paras || []).map(paraText).join('\n');

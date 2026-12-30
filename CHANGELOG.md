@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+- Format speaker notes: bold, italic, lists, colour and highlight
+
 ## 1.7.1
 
 - Fix a thumbnail click being lost right after typing notes
